@@ -25,10 +25,15 @@ Menggunakan percabangan If-Else untuk menentukan status kelas berdasarkan nilai 
 < 60 → Kurang
 Menggunakan perulangan For Loop untuk membuat daftar absen mahasiswa secara otomatis sesuai jumlah mahasiswa yang diinputkan.
 
-1.halaman login
-screenshot/login_portrait.jpeg
-screenshot/login_landscape.jpeg
+### 1. Halaman Login (Responsif)
 
-2.halaman panel
-screenshot/panel_input.jpeg
-screenshot/panel_output.jpeg
+| Mode Portrait | Mode Landscape |
+| :---: | :---: |
+| ![Login Portrait](screenshot/login_portrait.jpeg) | ![Login Landscape](screenshot/login_landscape.jpeg) |
+
+### 2. Halaman Panel Generator
+
+| Input Data | Hasil Generate (If-Else & Loop) |
+| :---: | :---: |
+| ![Panel Input](screenshot/panel_input.jpeg) | ![Panel Output](screenshot/panel_output.jpeg) |
+
