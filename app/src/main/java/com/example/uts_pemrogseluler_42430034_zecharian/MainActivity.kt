@@ -4,7 +4,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
 class MainActivity : AppCompatActivity() {
@@ -13,25 +12,17 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val etUsername = findViewById<EditText>(R.id.etUsername)
-        val etPassword = findViewById<EditText>(R.id.etPassword)
-        val btnLogin = findViewById<Button>(R.id.btnLogin)
+        val namaDosen = findViewById<EditText>(R.id.etNamaDosen)
+        val btnMasuk = findViewById<Button>(R.id.btnMasuk)
 
-        btnLogin.setOnClickListener {
+        btnMasuk.setOnClickListener {
 
-            val username = etUsername.text.toString()
-            val password = etPassword.text.toString()
+            val intent = Intent(this, PanelActivity::class.java)
 
-            if (username == "admin" && password == "1234") {
+            intent.putExtra("NAMA_DOSEN", namaDosen.text.toString())
 
-                val intent = Intent(this@MainActivity, PanelActivity::class.java)
-                startActivity(intent)
+            startActivity(intent)
 
-            } else {
-
-                Toast.makeText(this, "Login gagal", Toast.LENGTH_SHORT).show()
-
-            }
         }
     }
 }

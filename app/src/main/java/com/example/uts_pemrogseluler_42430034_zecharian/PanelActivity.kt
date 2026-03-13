@@ -1,9 +1,7 @@
 package com.example.uts_pemrogseluler_42430034_zecharian
 
-import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
-import android.widget.Toast
+import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 
 class PanelActivity : AppCompatActivity() {
@@ -12,27 +10,44 @@ class PanelActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_panel)
 
-        val btnData = findViewById<Button>(R.id.btnData)
-        val btnGrafik = findViewById<Button>(R.id.btnGrafik)
-        val btnLogout = findViewById<Button>(R.id.btnLogout)
+        val tvSapaan = findViewById<TextView>(R.id.tvSapaan)
+        val etJumlah = findViewById<EditText>(R.id.etJumlahMahasiswa)
+        val etNilai = findViewById<EditText>(R.id.etRataNilai)
+        val btnProses = findViewById<Button>(R.id.btnProses)
+        val tvHasil = findViewById<TextView>(R.id.tvHasil)
 
-        // Tombol Data
-        btnData.setOnClickListener {
-            Toast.makeText(this, "Menu Data Mahasiswa", Toast.LENGTH_SHORT).show()
+        val namaDosen = intent.getStringExtra("NAMA_DOSEN")
+
+        tvSapaan.text = "Selamat bertugas, Dosen $namaDosen"
+
+        btnProses.setOnClickListener {
+
+            val jumlah = etJumlah.text.toString().toInt()
+            val nilai = etNilai.text.toString().toInt()
+
+            var status = ""
+
+            // IF ELSE
+            status = if (nilai >= 80) {
+                "Sangat Baik"
+            } else if (nilai >= 60) {
+                "Cukup"
+            } else {
+                "Kurang"
+            }
+
+            // FOR LOOP
+            var daftar = ""
+
+            for (i in 1..jumlah) {
+
+                daftar += "Mahasiswa $i : ______ \n"
+
+            }
+
+            tvHasil.text = "Status Kelas : $status\n\nDaftar Absen:\n$daftar"
+
         }
 
-        // Tombol Grafik
-        btnGrafik.setOnClickListener {
-            Toast.makeText(this, "Menu Grafik Data", Toast.LENGTH_SHORT).show()
-        }
-
-        // Tombol Logout
-        btnLogout.setOnClickListener {
-
-            val intent = Intent(this, MainActivity::class.java)
-            startActivity(intent)
-
-            finish()
-        }
     }
 }
